@@ -1,0 +1,484 @@
+{
+  "schema": 2,
+  "routes": [
+    {
+      "id": "codex/luna",
+      "runtime": "codex",
+      "transport": "agent",
+      "family": "openai",
+      "quota_pool": "codex",
+      "model_alias": "luna",
+      "effort": "medium",
+      "tags": [
+        "efficient"
+      ],
+      "enabled": true,
+      "priority": 10,
+      "timeout_seconds": 300,
+      "billing": "subscription"
+    },
+    {
+      "id": "codex/terra",
+      "runtime": "codex",
+      "transport": "agent",
+      "family": "openai",
+      "quota_pool": "codex",
+      "model_alias": "terra",
+      "effort": "medium",
+      "tags": [
+        "efficient"
+      ],
+      "enabled": true,
+      "priority": 20,
+      "timeout_seconds": 1200,
+      "billing": "subscription"
+    },
+    {
+      "id": "codex/sol",
+      "runtime": "codex",
+      "transport": "agent",
+      "family": "openai",
+      "quota_pool": "codex",
+      "model_alias": "sol",
+      "effort": "medium",
+      "tags": [
+        "strong"
+      ],
+      "enabled": true,
+      "priority": 20,
+      "timeout_seconds": 1200,
+      "billing": "subscription"
+    },
+    {
+      "id": "codex/astra",
+      "runtime": "codex",
+      "transport": "agent",
+      "family": "openai",
+      "quota_pool": "codex",
+      "model_alias": "astra",
+      "effort": "medium",
+      "tags": [
+        "frontier"
+      ],
+      "enabled": true,
+      "priority": 30,
+      "timeout_seconds": 2400,
+      "billing": "subscription"
+    },
+    {
+      "id": "codex/sol-legacy-medium",
+      "runtime": "codex",
+      "transport": "agent",
+      "family": "openai",
+      "quota_pool": "codex",
+      "model_alias": "sol",
+      "effort": "medium",
+      "tags": [
+        "frontier"
+      ],
+      "enabled": false,
+      "priority": 30,
+      "timeout_seconds": 1200,
+      "billing": "subscription"
+    },
+    {
+      "id": "claude/haiku",
+      "runtime": "claude-code",
+      "transport": "agent",
+      "family": "anthropic",
+      "quota_pool": "claude-code",
+      "model_alias": "haiku",
+      "effort": "medium",
+      "tags": [
+        "efficient"
+      ],
+      "enabled": true,
+      "priority": 25,
+      "timeout_seconds": 900,
+      "billing": "subscription"
+    },
+    {
+      "id": "claude/sonnet",
+      "runtime": "claude-code",
+      "transport": "agent",
+      "family": "anthropic",
+      "quota_pool": "claude-code",
+      "model_alias": "sonnet",
+      "effort": "medium",
+      "tags": [
+        "strong"
+      ],
+      "enabled": true,
+      "priority": 25,
+      "timeout_seconds": 600,
+      "billing": "subscription"
+    },
+    {
+      "id": "claude/opus",
+      "runtime": "claude-code",
+      "transport": "agent",
+      "family": "anthropic",
+      "quota_pool": "claude-code",
+      "model_alias": "opus",
+      "effort": "medium",
+      "tags": [
+        "frontier"
+      ],
+      "enabled": true,
+      "priority": 20,
+      "timeout_seconds": 2400,
+      "billing": "subscription"
+    },
+    {
+      "id": "claude/fable",
+      "runtime": "claude-code",
+      "transport": "agent",
+      "family": "anthropic",
+      "quota_pool": "claude-code",
+      "model_alias": "fable",
+      "effort": "medium",
+      "tags": [
+        "frontier"
+      ],
+      "enabled": true,
+      "priority": 20,
+      "timeout_seconds": 2400,
+      "billing": "subscription"
+    },
+    {
+      "id": "webchat/chatgpt",
+      "runtime": "webchat",
+      "transport": "agent",
+      "family": "openai",
+      "quota_pool": "chatgpt",
+      "model": null,
+      "effort": null,
+      "tags": [
+        "strong"
+      ],
+      "enabled": false,
+      "priority": 15,
+      "timeout_seconds": 600,
+      "billing": "subscription"
+    },
+    {
+      "id": "webchat/gpt-pro",
+      "runtime": "webchat",
+      "transport": "agent",
+      "family": "openai",
+      "quota_pool": "chatgpt",
+      "model": null,
+      "effort": "pro",
+      "tags": [
+        "frontier"
+      ],
+      "enabled": false,
+      "priority": 25,
+      "timeout_seconds": 1200,
+      "billing": "subscription"
+    },
+    {
+      "id": "gemini/flash",
+      "runtime": "gemini",
+      "transport": "packet",
+      "family": "google",
+      "quota_pool": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "effort": null,
+      "tags": [
+        "external"
+      ],
+      "enabled": false,
+      "priority": 10,
+      "timeout_seconds": 180,
+      "billing": "free"
+    },
+    {
+      "id": "cursor/composer",
+      "runtime": "cursor",
+      "transport": "packet",
+      "family": "cursor",
+      "quota_pool": "cursor",
+      "model": "composer-2.5",
+      "effort": null,
+      "tags": [
+        "external"
+      ],
+      "enabled": false,
+      "priority": 20,
+      "timeout_seconds": 180,
+      "billing": "free"
+    }
+  ],
+  "roles": {
+    "general": {
+      "tags": [
+        "efficient"
+      ],
+      "prefer_different_family": false,
+      "require_different_family": false,
+      "focus": "Make one broad first pass over the complete change: task intent, obvious defects, edge cases and test gaps. Prioritize concrete failures; do not invent issues or run a second specialist pass."
+    },
+    "specialist": {
+      "tags": [
+        "efficient"
+      ],
+      "prefer_different_family": false,
+      "require_different_family": false,
+      "focus": "Concentrate on the assigned lenses. Trace each affected invariant end to end through callers, state transitions and failure paths. Use explicit counterexamples and relevant tests rather than a generic summary."
+    },
+    "strong": {
+      "tags": [
+        "strong"
+      ],
+      "prefer_different_family": true,
+      "require_different_family": false,
+      "focus": "Check the integrated change across all assigned lenses. Examine interactions between components, conflicting assumptions, backward compatibility and test integrity. Form an independent view instead of assuming earlier checks proved correctness."
+    },
+    "frontier": {
+      "tags": [
+        "frontier"
+      ],
+      "prefer_different_family": true,
+      "require_different_family": false,
+      "focus": "Challenge the highest-consequence assumptions of the final integrated change with one decisive counterexample rather than a survey. Look for concrete failures involving trust boundaries, irreversible state, cross-component propagation and recovery. Check that claimed safeguards survive the very failures they guard against, and name the affected conclusion."
+    },
+    "external": {
+      "tags": [
+        "external"
+      ],
+      "prefer_different_family": true,
+      "require_different_family": false,
+      "focus": "Give an independent broad opinion using only the visible sanitized evidence. Report reproducible defects and explicit evidence gaps; do not infer acceptance of hidden material or invent findings to match another reviewer."
+    }
+  },
+  "risks": {
+    "0": [],
+    "1": [
+      "specialist"
+    ],
+    "2": [
+      "strong"
+    ],
+    "3": [
+      "frontier"
+    ],
+    "4": [
+      "frontier"
+    ]
+  },
+  "lenses": {
+    "correctness": "Trace changed behavior and edge cases against the task intent. Check callers and regression coverage.",
+    "concurrency": "Trace ordering, races, cancellation, retry and idempotency end to end, including failure paths.",
+    "security": "Trace authentication, authorization, trust and tenant boundaries. Never print credential values.",
+    "data": "Trace persistence, migration compatibility, corruption risks and realistic rollback.",
+    "architecture": "Check dependency direction, responsibility boundaries, integration assumptions and unnecessary complexity.",
+    "compatibility": "Trace public APIs, event/schema contracts and callers, including older deployed consumers.",
+    "reliability": "Trace timeouts, resource lifetime, partial failure, recovery and observability."
+  },
+  "external": {
+    "enabled": true,
+    "role": "external",
+    "parallel_with": "strong",
+    "default_min_risk": 3,
+    "trigger_risks": [
+      2
+    ],
+    "triggers": [
+      "approach-uncertainty",
+      "compatible-public-contract",
+      "new-dependency",
+      "new-framework-pattern",
+      "broad-low-impact-change",
+      "family-diversity"
+    ],
+    "max_count": 2,
+    "deadline_seconds": 180
+  },
+  "limits": {
+    "max_specialists": 3,
+    "max_parallel_agents": 2,
+    "max_wave_agents": 5,
+    "max_output_bytes": 268435456,
+    "max_packet_bytes": 200000
+  },
+  "host": {
+    "revision": "host-waves-3",
+    "profiles": {
+      "codex": {
+        "execution": "host-native",
+        "runtime": "codex",
+        "max_parallel": 4,
+        "role_routes": {
+          "general": [
+            "codex/luna"
+          ],
+          "specialist": [
+            "codex/terra"
+          ],
+          "strong": [
+            "codex/sol"
+          ],
+          "frontier": [
+            "codex/astra"
+          ]
+        },
+        "role_effort": {
+          "general": "medium",
+          "specialist": "medium",
+          "strong": "medium",
+          "frontier": "medium"
+        },
+        "risk_effort": {
+          "3": {
+            "frontier": "medium"
+          },
+          "4": {
+            "frontier": "high"
+          }
+        },
+        "role_timeout_seconds": {
+          "general": 300,
+          "specialist": 300,
+          "strong": 480,
+          "frontier": 2400
+        }
+      },
+      "claude-code": {
+        "execution": "native-cli",
+        "runtime": "claude-code",
+        "max_parallel": 4,
+        "role_routes": {
+          "general": [
+            "claude/haiku"
+          ],
+          "specialist": [
+            "claude/sonnet"
+          ],
+          "strong": [
+            "claude/opus"
+          ],
+          "frontier": [
+            "claude/opus"
+          ]
+        },
+        "role_effort": {
+          "general": "medium",
+          "specialist": "medium",
+          "strong": "medium",
+          "frontier": "high"
+        },
+        "risk_effort": {},
+        "role_timeout_seconds": {
+          "general": 300,
+          "specialist": 300,
+          "strong": 480,
+          "frontier": 2400
+        }
+      }
+    },
+    "waves": {
+      "0": [],
+      "1": [
+        [
+          "specialist"
+        ]
+      ],
+      "2": [
+        [
+          "strong"
+        ]
+      ],
+      "3": [
+        [
+          "frontier"
+        ]
+      ],
+      "4": [
+        [
+          "frontier"
+        ]
+      ]
+    },
+    "max_specialists": 2,
+    "specialists": {
+      "correctness": {
+        "lenses": [
+          "correctness"
+        ],
+        "prompt": "Trace the changed branches and their callers. Seek concrete counterexamples at input, error and empty-state boundaries. Do not repeat the General summary. Cite the exact failure path and a minimal regression scenario.",
+        "effort": null
+      },
+      "test-quality": {
+        "lenses": [
+          "test-quality"
+        ],
+        "prompt": "Assess test sensitivity, not merely coverage percentage. Identify realistic incorrect implementations that current assertions would accept, mocks that hide the boundary under test, missing negative cases and tests that can pass without executing changed behavior. Read test source and supplied host evidence; do not execute project code. Do not demand a fresh CI run as a substitute for source assessment.",
+        "effort": null
+      },
+      "security": {
+        "lenses": [
+          "security"
+        ],
+        "prompt": "Trace changed trust boundaries, caller identity, authorization and validation from entry to effect. Check failure and denial paths and whether the proposed guard survives the failure it protects against. Never read credentials or request broader permissions. Report defects in scope, not generic hardening wishes.",
+        "effort": null
+      },
+      "concurrency": {
+        "lenses": [
+          "concurrency"
+        ],
+        "prompt": "Trace ordering, cancellation, locks, retries, idempotency and competing owners through concrete interleavings. Explain the smallest sequence that violates an invariant. Distinguish process cleanup evidence from thread-only mocks.",
+        "effort": null
+      },
+      "data": {
+        "lenses": [
+          "data"
+        ],
+        "prompt": "Trace persistence, partial writes, migration compatibility and rollback. Challenge invariants across crashes and repeated delivery. Identify irreversible consequences and the tests that would miss them; do not operate on live data.",
+        "effort": null
+      },
+      "compatibility": {
+        "lenses": [
+          "compatibility"
+        ],
+        "prompt": "Trace public API, event and schema changes through producers and old/new consumers. Distinguish requested model identity from reported identity and source compatibility from installed-state qualification. Report concrete contract mismatches.",
+        "effort": null
+      },
+      "reliability": {
+        "lenses": [
+          "reliability"
+        ],
+        "prompt": "Trace timeout, cancellation, resource ownership, partial results and recovery. Check boundedness and truthful terminal states. Distinguish unknown outcomes from failure and ensure a failed optional component cannot erase other findings.",
+        "effort": null
+      },
+      "architecture": {
+        "lenses": [
+          "architecture"
+        ],
+        "prompt": "Check dependency direction, responsibility boundaries and integration assumptions. Find mechanisms added around a mistaken premise, duplicated authorities and mutually incompatible guarantees. Prefer one demonstrable simplification over style advice.",
+        "effort": null
+      }
+    },
+    "recheck": {
+      "max_changed_files": null,
+      "max_rounds_per_finding": 2,
+      "require_independent_scope_check": true,
+      "max_amendments": 2,
+      "risk_sensitive_patterns": [
+        "(?i)(^|[/._-])(auth(n|z|entication|enticat[a-z]*|ori[sz][a-z]*)?|oauth2?|login|logout|sessions?|tokens?|credentials?|secrets?|passwords?|passwd|keychain|sso|saml|jwt)([/._-]|$)",
+        "(?i)(^|[/._-])(permissions?|perms?|acls?|rbac|roles?|polic(y|ies)|sandbox(es|ing)?|sudoers?|entitlements?|privileges?)([/._-]|$)",
+        "(?i)(^|[/._-])(schemas?|migrations?|migrate|ddl)([/._-]|$)|\\.(sql|proto|graphql|avsc)$",
+        "(?i)(^|[/._-])(locks?|locking|mutex(es)?|semaphores?|concurren(t|cy)|threads?|threading|race|atomics?|scheduler)([/._-]|$)"
+      ]
+    },
+    "liveness": {
+      "idle_seconds": 600
+    },
+    "telemetry": {
+      "enabled": true,
+      "retention_days": 90,
+      "max_daily_bytes": 8388608,
+      "include_payloads": false
+    }
+  }
+}

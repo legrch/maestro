@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "note": "Token price estimates for Critic reports and Maestro's Claude routes, keyed by reported or requested model ID. The inherited 6.2 Sol and Astra rates were never independently verified.",
+  "claude_prices": {
+    "as_of": "2026-12-21",
+    "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  "rates": {
+    "claude-fable-5": {
+      "in": 10,
+      "cached": 1,
+      "out": 50,
+      "unit": "usd-per-million"
+    },
+    "claude-fable-5-1": {
+      "in": 10,
+      "cached": 0.25,
+      "out": 50,
+      "unit": "usd-per-million"
+    },
+    "claude-fable-5-2": {
+      "in": 8,
+      "cached": 0.2,
+      "out": 40,
+      "unit": "usd-per-million"
+    },
+    "claude-haiku-4-5": {
+      "in": 1,
+      "cached": 0.1,
+      "out": 5,
+      "unit": "usd-per-million"
+    },
+    "claude-haiku-5-5": {
+      "in": 0.1,
+      "cached": 0.01,
+      "out": 0.5,
+      "long_prompt": {
+        "in": 0.5,
+        "cached": 0.05,
+        "out": 2.5
+      },
+      "unit": "usd-per-million"
+    },
+    "claude-opus-5": {
+      "in": 5,
+      "cached": 0.5,
+      "out": 25,
+      "unit": "usd-per-million"
+    },
+    "claude-opus-5-5": {
+      "in": 4,
+      "cached": 0.2,
+      "out": 20,
+      "unit": "usd-per-million"
+    },
+    "claude-opus-5-6": {
+      "in": 4,
+      "cached": 0.2,
+      "out": 20,
+      "unit": "usd-per-million"
+    },
+    "claude-sonnet-5": {
+      "in": 2,
+      "cached": 0.2,
+      "out": 10,
+      "unit": "usd-per-million"
+    },
+    "claude-sonnet-5-5": {
+      "in": 2,
+      "cached": 0.1,
+      "out": 10,
+      "unit": "usd-per-million"
+    },
+    "claude-sonnet-5-6": {
+      "in": 2,
+      "cached": 0.1,
+      "out": 10,
+      "unit": "usd-per-million"
+    },
+    "fable": {
+      "in": 8,
+      "cached": 0.2,
+      "out": 40,
+      "unit": "usd-per-million"
+    },
+    "gpt-6-astra": {
+      "in": 10,
+      "cached": 1,
+      "out": 50,
+      "unit": "usd-per-million"
+    },
+    "gpt-6-luna": {
+      "in": 0.1,
+      "cached": 0.01,
+      "out": 0.5,
+      "unit": "usd-per-million"
+    },
+    "gpt-6.1-sol": {
+      "in": 2,
+      "cached": 0.1,
+      "out": 10,
+      "unit": "usd-per-million"
+    },
+    "gpt-6.1-terra": {
+      "in": 1,
+      "cached": 0.05,
+      "out": 5,
+      "unit": "usd-per-million"
+    },
+    "gpt-6.2-astra": {
+      "in": 10,
+      "cached": 1,
+      "out": 50,
+      "unit": "usd-per-million"
+    },
+    "gpt-6.2-sol": {
+      "in": 2,
+      "cached": 0.1,
+      "out": 10,
+      "unit": "usd-per-million"
+    },
+    "gpt-6.3-astra": {
+      "in": 10,
+      "cached": 1,
+      "out": 50,
+      "unit": "usd-per-million"
+    },
+    "haiku": {
+      "in": 0.1,
+      "cached": 0.01,
+      "out": 0.5,
+      "long_prompt": {
+        "in": 0.5,
+        "cached": 0.05,
+        "out": 2.5
+      },
+      "unit": "usd-per-million"
+    },
+    "opencode/beam-free": {
+      "in": 0,
+      "cached": 0,
+      "out": 0,
+      "unit": "usd-per-million"
+    },
+    "opencode/deepseek-v4.1-flash-free": {
+      "in": 0,
+      "cached": 0,
+      "out": 0,
+      "unit": "usd-per-million"
+    },
+    "opencode/flint-40b-free": {
+      "in": 0,
+      "cached": 0,
+      "out": 0,
+      "unit": "usd-per-million"
+    },
+    "opencode/glm-5.3-flash-free": {
+      "in": 0,
+      "cached": 0,
+      "out": 0,
+      "unit": "usd-per-million"
+    },
+    "opencode/iceman-free": {
+      "in": 0,
+      "cached": 0,
+      "out": 0,
+      "unit": "usd-per-million"
+    },
+    "opencode/inkling-2-small-free": {
+      "in": 0,
+      "cached": 0,
+      "out": 0,
+      "unit": "usd-per-million"
+    },
+    "opencode/nemotron-3.5-lightning-free": {
+      "in": 0,
+      "cached": 0,
+      "out": 0,
+      "unit": "usd-per-million"
+    },
+    "opus": {
+      "in": 4,
+      "cached": 0.2,
+      "out": 20,
+      "unit": "usd-per-million"
+    },
+    "sonnet": {
+      "in": 2,
+      "cached": 0.1,
+      "out": 10,
+      "unit": "usd-per-million"
+    }
+  }
+}

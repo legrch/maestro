@@ -1,0 +1,177 @@
+{
+  "schema": "spine.critic.risk-policy/v1",
+  "note": "Canonical consequence-based risk classification for every host (Mac and cloud). Classify by the cost of a mistake, never by file type or size alone. If uncertain between two tiers, use the higher one.",
+  "tiers": {
+    "0": {
+      "name": "trivial",
+      "gate": "host self-review plus relevant checks; no Critic call",
+      "triggers": {
+        "behavior-preserving-small": "About 50 lines and 3 files at most and no behavior change: docs, typos, formatting, comments, renames with no callers outside the diff."
+      }
+    },
+    "1": {
+      "name": "contained",
+      "gate": "Terra Medium (one call, all lenses)",
+      "triggers": {
+        "single-module-change": "Behavior change inside one module, about 500 lines and 20 files at most, easy to roll back, covered by tests."
+      }
+    },
+    "2": {
+      "name": "multi-module",
+      "gate": "Sol Medium",
+      "triggers": {
+        "multi-module": "Touches several modules or about 500-1500 lines.",
+        "architecture-refactor": "Architecture change or a refactor that moves behavior between components.",
+        "compatible-contract-change": "Backward-compatible change to a public API, schema, event or config contract.",
+        "additive-migration": "Additive schema or data migration that old code tolerates.",
+        "new-dependency": "Adds or upgrades a runtime dependency or toolchain.",
+        "test-gap": "Changed behavior has no feasible automated test yet (not on a critical path).",
+        "autonomous-work": "Work done autonomously without the owner reviewing intermediate decisions."
+      }
+    },
+    "3": {
+      "name": "sensitive",
+      "gate": "Critic frontier (Astra, medium effort); Codex lean mode: Strong in its place",
+      "triggers": {
+        "security-sensitive": "Security-sensitive code (input handling, CSP, crypto use, sandboxing) that does not move an authn/authz or tenant boundary.",
+        "production-data-backfill": "Backfill or bulk rewrite of production data.",
+        "concurrency-idempotency-retry": "Concurrency, locking, idempotency, retries or ordering of side effects.",
+        "coordinated-contract-change": "Contract change that needs a coordinated rollout of several components.",
+        "difficult-rollback": "Rollback is possible but slow, manual or lossy.",
+        "broad-blast-radius": "A defect would reach most users or most of a fleet at once.",
+        "critical-path-coverage-gap": "A critical user or revenue path loses or lacks test coverage.",
+        "deployment-or-permissions": "Deploy, CI/CD, infrastructure, browser-extension permissions or agent permission grants."
+      }
+    },
+    "4": {
+      "name": "critical",
+      "gate": "Critic frontier in the selected required family (Astra, high effort), plus the blind second review (Opus, high effort) in the balanced mode; a second-family review is optional",
+      "triggers": {
+        "authn-authz-boundary": "Changes who is authenticated, what they may access, or a tenant boundary.",
+        "secret-or-pii-exposure": "Can expose secrets, credentials or personal data.",
+        "destructive-migration": "Destructive or forward-only migration.",
+        "unrecoverable-state": "A defect can corrupt data or leave state that cannot be recovered.",
+        "breaking-api-live-consumers": "Breaking change to an API or format with live consumers.",
+        "cross-service-correctness": "Correctness depends on several services agreeing (webhooks, sync, distributed state).",
+        "money-entitlement": "Code that decides charges, prices, refunds, subscriptions, licenses, entitlements or Pro gating.",
+        "novel-high-blast-architecture": "New architecture with a high blast radius and no precedent in the codebase.",
+        "no-credible-rollback": "No credible rollback once shipped."
+      }
+    }
+  },
+  "combine": {
+    "same_tier_count_raises": 2,
+    "raise_tiers": [
+      "2",
+      "3"
+    ],
+    "note": "Several triggers of the highest tier raise the floor by one: two or more R2 triggers give R3, two or more R3 triggers give R4."
+  },
+  "escalate_one_tier": {
+    "untested-material-assumption": "The change relies on a material assumption nobody has tested.",
+    "diff-broader-than-task": "The diff is broader than the task asked for.",
+    "rollback-unverified-state": "Rollback depends on state nobody verified.",
+    "reviewer-disagreement": "Reviewers or the author disagree on a material point.",
+    "missing-feasible-tests": "Feasible tests for the changed behavior were not written.",
+    "autonomous-material-decisions": "An autonomous run took three or more material decisions."
+  },
+  "second_family": {
+    "4": "optional",
+    "3": "optional",
+    "note": "A second-family review is optional and does not replace the required waves. Record its outcome and consider every returned finding; unavailable, quota-exhausted, denied or unknown outcomes do not authorize retries or substitution."
+  },
+  "recheck": {
+    "note": "Who rechecks the fix of a P0 after review (owner decision 2026-12-08, one-round closure; a P1, P2 or P3 fix and any other change are not rechecked). The P0 fix delta gets one key, once: the reviewer that found the P0 (the strongest, when several did). `rechecker` is that reviewer only where no report names a finder: the tier's own reviewer (the Frontier at R3), or the blind second reviewer where the balanced mode adds it (R4). A delta that touches a risk-sensitive path (`host.recheck.risk_sensitive_patterns` in config.json) adds no key: the host reclassifies the risk on the merge head and a higher tier brings its own rechecker. In the lean Codex mode Strong stands in for the Frontier at R3 and R4. `fable` is the historical role name of the blind second reviewer, a host subagent on the `review_ladder.fable` binding (Opus High since 2026-12-21) and never a critic.py route, and only the balanced Claude mode has it. There is no separate origin lane. `critic.py close` prints the answer for a head pair; references/finding-closure.md owns the rules.",
+    "rechecker": {
+      "balanced": {
+        "1": "specialist",
+        "2": "strong",
+        "3": "frontier",
+        "4": "fable"
+      },
+      "lean": {
+        "1": "specialist",
+        "2": "strong",
+        "3": "frontier",
+        "4": "frontier"
+      }
+    }
+  },
+  "required_routes": {
+    "4": [],
+    "note": "The configured wave selects its own route; no additional cross-family route is required. At R4 or on an explicit owner request the host runs the blind second review unless the closing run's `fable_required` is false (the Claude review mode frozen at run start is lean; `critic.py budget` is only a preview; references/fable-code-review.md); it is a host subagent, not a critic.py route."
+  },
+  "second_family_routes": {
+    "claude-code": "claude/opus",
+    "codex": "codex/astra",
+    "note": "An optional --second-family run (Frontier only, other family) counts as evidence only when this exact Frontier route completed."
+  },
+  "budget": {
+    "note": "Two review modes, each `lean` or `balanced`, set by `critic.mode` (one word for both, or `{claude = ..., codex = ...}`) in `~/.spine/config.toml` in the real account home (a task config refuses it, any other file ignores it, and it is never the shared settings or workflow.mode); an absent file or key means balanced. Claude lean skips the blind second review (balanced keeps it required from R4, owner decision 2026-12-13). Codex lean never runs the Frontier: Strong (Sol) stands in wherever the tables name it, at R3 and R4 (balanced runs the Frontier from R3: Astra at medium effort at R3 and at high effort at R4, set by `host.profiles.codex.risk_effort` in config.json). A mode never changes a model's effort, and no settings, task or worktree layer can lower it. With both lean, R4 is reviewed by Strong alone and the run says so. `critic.py budget --risk N` prints the result.",
+    "claude": {
+      "fable_from_risk": {
+        "lean": null,
+        "balanced": 4
+      }
+    },
+    "codex": {
+      "frontier_from_risk": {
+        "lean": null,
+        "balanced": 3
+      }
+    }
+  },
+  "review_ladder": {
+    "tiers": {
+      "1": {
+        "role": "specialist",
+        "route": "codex/terra",
+        "effort": "medium"
+      },
+      "2": {
+        "role": "strong",
+        "route": "codex/sol",
+        "effort": "medium"
+      },
+      "3": {
+        "role": "frontier",
+        "route": "codex/astra",
+        "effort": "medium"
+      },
+      "4": {
+        "role": "frontier",
+        "route": "codex/astra",
+        "effort": "high"
+      }
+    },
+    "fable": {
+      "route": "claude/opus",
+      "effort": "high",
+      "automatic_from": 4
+    }
+  },
+  "decision_note": "A --profile decision run follows the tiers with exactly one Codex call (owner decision 2026-12-06, v3; unified with code review 2026-12-09): the Strong route at R1 and R2, the Frontier route from R3. It runs unasked from R2, at R1 only when the owner asks. The lean Codex mode uses the Strong route at R3 and R4 too. The second opinion is Opus High, a host subagent that is never a critic.py route: in the balanced Claude mode it reviews the fixed v2 blind at R4, without the Codex report, so nothing is reconciled (references/decision.md). A decision run never runs a second Codex model.",
+  "verifier": {
+    "mode": "deciding",
+    "default": "off",
+    "severities": [
+      "P0",
+      "P1",
+      "P2"
+    ],
+    "batch_size": 32,
+    "routes": {
+      "claude-code": {
+        "strong": "claude/opus"
+      },
+      "codex": {
+        "strong": "codex/sol"
+      }
+    },
+    "note": "Off by default (owner decision 2026-12-06, v3: the host decides findings and P2 dispositions); `default` is `off` or `on`, and `--verify-findings` opts one invocation in. When it runs, after a qualified source-review run on any supported backend, fresh calls merge duplicate P0/P1/P2 findings and decide fix, accept or drop for each root cause. Every finding is verified: they go out in consecutive batches of at most batch_size (one call each, blockers first), and a failed batch leaves only its own findings with the host. P3 gets no model call. The call uses the selected critic.verifier route and effort, which every shipped workflow profile sets equal to Strong (override both together); without shared settings it falls back to the routes below at medium. It may close a P0/P1 when a citation names a file the finding names or the diff changed. Raw status, exit code and integration_approved never change; the decision is in `verification` and `finding_closure`, with the legacy CLI closure projection preserved. Every skipped or unsupported path emits zero-call coverage. A failed verifier leaves every finding with the host and never reads as acceptance. It may not drop or downgrade a P0/P1 of the blind second reviewer: only that reviewer's own agreement or the owner's written word in the PR record can. --no-verify-findings always skips it."
+  },
+  "decision_routes": {
+    "strong": "codex/sol",
+    "frontier": "codex/astra"
+  }
+}

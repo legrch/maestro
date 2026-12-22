@@ -1,0 +1,10 @@
+{
+  "name": "critic",
+  "version": "0.1.0",
+  "description": "One independent, risk-selected code review per change, with severities that decide what blocks a merge.",
+  "author": {
+    "name": "legrch"
+  },
+  "repository": "https://github.com/legrch/agent-plugins",
+  "license": "MIT"
+}

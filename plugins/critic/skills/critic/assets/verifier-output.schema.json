@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CriticFindingVerificationV1",
+  "description": "Advisory model output only. Exact original binding, source evidence, tool lifecycle and closure are independently Host-validated.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "target_sha256", "results"],
+  "properties": {
+    "schema": {"const": 1},
+    "target_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$", "minLength": 64, "maxLength": 64},
+    "results": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["finding_id", "source_review_sha256", "source_role", "source_lenses", "severity", "decision", "evidence", "limitations"],
+        "properties": {
+          "finding_id": {"type": "string", "minLength": 1, "maxLength": 256},
+          "source_review_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$", "minLength": 64, "maxLength": 64},
+          "source_role": {"enum": ["general", "specialist", "strong", "frontier"]},
+          "source_lenses": {
+            "type": "array",
+            "maxItems": 12,
+            "uniqueItems": true,
+            "items": {"type": "string", "minLength": 1, "maxLength": 80}
+          },
+          "severity": {"enum": ["P0", "P1", "P2", "P3"]},
+          "decision": {"enum": ["confirmed", "refuted", "needs_evidence"]},
+          "evidence": {
+            "type": "array",
+            "maxItems": 8,
+            "uniqueItems": true,
+            "items": {"type": "string", "minLength": 1}
+          },
+          "limitations": {
+            "type": "array",
+            "maxItems": 8,
+            "uniqueItems": true,
+            "items": {"type": "string", "minLength": 1}
+          }
+        },
+        "allOf": [
+          {
+            "if": {"properties": {"decision": {"enum": ["confirmed", "refuted"]}}},
+            "then": {
+              "properties": {
+                "evidence": {"minItems": 1},
+                "limitations": {"maxItems": 0}
+              }
+            }
+          },
+          {
+            "if": {"properties": {"decision": {"const": "needs_evidence"}}},
+            "then": {"properties": {"limitations": {"minItems": 1}}}
+          }
+        ]
+      }
+    }
+  }
+}

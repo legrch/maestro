@@ -1,0 +1,41 @@
+{
+  "title": "CriticFindingDecisionsV2",
+  "description": "Native structured-output shape for the merged finding verifier. Keep to keywords every native runtime accepts, and no $schema key: Claude Code refuses the draft 2020-12 meta-schema. runtime/finding_decisions.py enforces the full contract on the reply.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "target_sha256", "clusters"],
+  "properties": {
+    "schema": {"type": "integer", "enum": [2]},
+    "target_sha256": {"type": "string"},
+    "clusters": {
+      "type": "array",
+      "description": "One cluster per root cause. Every given finding_id appears in exactly one cluster.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["finding_ids", "title", "assessed_severity", "decision", "reason", "citations", "limitations"],
+        "properties": {
+          "finding_ids": {"type": "array", "items": {"type": "string"}},
+          "title": {"type": "string", "description": "One line naming the root cause."},
+          "assessed_severity": {"type": "string", "enum": ["P0", "P1", "P2", "P3"], "description": "Severity by demonstrated consequence. P0/P1 needs a concrete loss path."},
+          "decision": {"type": "string", "enum": ["fix", "accept", "drop", "needs_evidence"], "description": "fix, accept and drop need citations and empty limitations; needs_evidence needs at least one limitation."},
+          "reason": {"type": "string", "description": "Why, in a few sentences."},
+          "citations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["path", "line", "quote"],
+              "properties": {
+                "path": {"type": "string", "description": "Path relative to the repository root."},
+                "line": {"type": "integer", "description": "1-based line at the target head."},
+                "quote": {"type": "string", "description": "One verbatim source line from that place. The runtime checks it."}
+              }
+            }
+          },
+          "limitations": {"type": "array", "items": {"type": "string"}, "description": "What you could not establish and why."}
+        }
+      }
+    }
+  }
+}

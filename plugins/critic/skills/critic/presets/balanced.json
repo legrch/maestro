@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "name": "balanced",
+  "description": "Documented default: Luna General, Terra Specialist, Sol Strong, Astra Frontier. Every role at Medium.",
+  "slots": {
+    "critic.cheap": {
+      "model": "luna",
+      "effort": "medium"
+    },
+    "critic.strong": {
+      "model": "sol",
+      "effort": "medium"
+    },
+    "critic.advisor": {
+      "model": "sol",
+      "effort": "medium"
+    }
+  },
+  "role_effort": {
+    "frontier": "medium"
+  },
+  "role_models": {
+    "specialist": "terra",
+    "frontier": "astra"
+  }
+}

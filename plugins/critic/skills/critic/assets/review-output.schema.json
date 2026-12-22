@@ -1,0 +1,110 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "coverage",
+    "findings",
+    "limitations"
+  ],
+  "properties": {
+    "coverage": {
+      "type": "string",
+      "description": "What was actually inspected: paths, ranges, checks run (one or two sentences), not a progress update. Do not claim CI, live or billing checks that were not performed."
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "severity",
+          "location",
+          "title",
+          "failure",
+          "type",
+          "scope",
+          "fix"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "F1, F2, ... in the order of this array."
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "P0",
+              "P1",
+              "P2",
+              "P3"
+            ]
+          },
+          "location": {
+            "type": "string",
+            "description": "path:line[-line], an exact reference."
+          },
+          "title": {
+            "type": "string",
+            "description": "The defect in one line."
+          },
+          "failure": {
+            "type": "string",
+            "description": "State -> steps -> loss for P0/P1, one line for P2/P3."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "Bug",
+              "Security",
+              "Design",
+              "API",
+              "Data",
+              "Perf",
+              "Reliability",
+              "Tests",
+              "Infra",
+              "Style/Docs"
+            ],
+            "description": "The one main kind of defect. A Design problem that causes a compile or runtime failure is Bug. Docs that put operation at risk may be P0-P2, otherwise Style/Docs is P3."
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "in-diff",
+              "adjacent",
+              "risk"
+            ],
+            "description": "in-diff: the defect is in lines the delta changes. adjacent: outside them, but the delta causes or amplifies the risk. risk: found in review, neither caused nor amplified by the delta (never P3)."
+          },
+          "fix": {
+            "type": "string",
+            "description": "Direction of the fix for the next model that edits the code: what to change and where (file:line, function), optionally a one- or two-line before/after. When the chosen design itself is wrong (a P0, or a P1 when a revert undoes the harm), the complete alternative design: what to build instead and how, enough to implement without another review."
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "description": "Only material evidence gaps preventing a conclusion within the assigned review scope. Routine nonexecution of host-owned CI, live or account checks is not itself a source-review limitation. An empty array is appropriate only when no in-scope gaps remain.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "gap",
+          "blocks"
+        ],
+        "properties": {
+          "gap": {
+            "type": "string",
+            "description": "The missing evidence and the conclusion it prevents."
+          },
+          "blocks": {
+            "type": "boolean",
+            "description": "true only when the gap could hide a P0 or P1; false for a gap that is merely noted."
+          }
+        }
+      }
+    }
+  }
+}
