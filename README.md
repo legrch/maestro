@@ -17,7 +17,8 @@ In Claude Code:
 /plugin install maestro@legrch
 ```
 
-Then ask for `/critic:critic` before a merge, or `/maestro:maestro` at the start of a larger task.
+Then type `/critic` before a merge, or `/maestro` at the start of a larger task. If you already have a command with that
+name, use `/critic:critic` or `/maestro:maestro`.
 
 Critic also needs Python 3.11 or newer and Git, and has been used on macOS. Reviews and workers spend your own
 Claude or Codex allowance.
