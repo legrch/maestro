@@ -8,14 +8,9 @@
   },
   "plugins": [
     {
-      "name": "critic",
-      "source": "./plugins/critic",
-      "description": "One independent, risk-selected code review per change, with severities that decide what blocks a merge."
-    },
-    {
       "name": "maestro",
-      "source": "./plugins/maestro",
-      "description": "The lead plans and accepts; cheaper workers implement narrow packets; Scout checks the result against the packet."
+      "source": "./",
+      "description": "Lead, delegate and review: the main model plans, cheaper workers build, Critic reviews each change once by its risk."
     }
   ]
 }

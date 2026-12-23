@@ -57,6 +57,6 @@ Give a worker one whole feature. Do not split a feature between workers. Never p
 2. Read every gap it marks, its doubts, the places it says to read first, and the two or three hunks you judge
    riskiest.
 3. Run the checks yourself on the integrated result.
-4. If the `critic` plugin is installed, review the merge candidate with it once, at the risk the change deserves.
+4. Review the merge candidate once with the `critic` skill, at the risk the change deserves.
 
 Scout checks that the work matches the brief. It does not look for bugs and does not replace a review.

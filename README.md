@@ -1,24 +1,22 @@
-# Agent Plugins
+# Maestro
 
-Two plugins for people who write code with Claude Code. Install either one or both.
+A Claude Code plugin for people who write code with agents. It has two skills that work well together or alone:
 
-- **critic**: one independent review per change. The risk of the change selects the reviewer, and the severity of a
-  finding decides whether it blocks the merge.
-- **maestro**: the main model plans and accepts, cheaper models do well-defined parts, and Scout checks the result
-  against the brief.
+- **`/maestro`**, at the start of a larger task: the main model plans and accepts, cheaper models do well-defined
+  parts, and Scout checks the result against the brief.
+- **`/critic`**, before a merge: one independent review per change. The risk of the change selects the reviewer, and
+  the severity of a finding decides whether it blocks the merge.
 
 ## Install
 
 In Claude Code:
 
 ```text
-/plugin marketplace add legrch/agent-plugins
-/plugin install critic@legrch
+/plugin marketplace add legrch/maestro
 /plugin install maestro@legrch
 ```
 
-Then type `/critic` before a merge, or `/maestro` at the start of a larger task. If you already have a command with that
-name, use `/critic:critic` or `/maestro:maestro`.
+If you already have a command with one of these names, use `/maestro:maestro` or `/maestro:critic`.
 
 Critic also needs Python 3.11 or newer and Git, and has been used on macOS. Reviews and workers spend your own
 Claude or Codex allowance.
@@ -30,11 +28,10 @@ hand:
 
 ```bash
 claude plugin marketplace update legrch
-claude plugin update critic@legrch
 claude plugin update maestro@legrch
 ```
 
-Restart Claude Code afterwards. Each plugin has its own version and `CHANGELOG.md`.
+Restart Claude Code afterwards. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Good to know
 

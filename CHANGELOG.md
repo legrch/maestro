@@ -1,0 +1,10 @@
+# Changelog
+
+## 0.2.0 - 2026-12-23
+
+- One plugin, `maestro`, now has both skills. If you installed the separate `critic` plugin, uninstall it.
+
+## 0.1.0 - 2026-12-22
+
+- First public version, as two plugins: Critic (one review per change, risk tiers R1 to R4, Claude Code and Codex
+  reviewers) and Maestro (delegation rules, two workers and Scout).

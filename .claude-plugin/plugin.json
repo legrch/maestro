@@ -1,0 +1,10 @@
+{
+  "name": "maestro",
+  "version": "0.2.0",
+  "description": "Lead, delegate and review: the main model plans, cheaper workers build, Critic reviews each change once by its risk.",
+  "author": {
+    "name": "legrch"
+  },
+  "repository": "https://github.com/legrch/maestro",
+  "license": "MIT"
+}
