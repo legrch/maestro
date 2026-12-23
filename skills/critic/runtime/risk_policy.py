@@ -49,16 +49,16 @@ def load(path: Path = POLICY_PATH) -> dict:
 
 
 MODES = {"lean", "balanced"}
-# Owner decision 2026-12-13 (Codex review ladder, balanced): the Frontier (Astra) reviews from R3 (medium at R3, high at R4);
+# Decision 2026-12-13 (Codex review ladder, balanced): the Frontier (Astra) reviews from R3 (medium at R3, high at R4);
 # the blind second review is owed only from R4. Pinned below so a policy edit cannot quietly move either.
-# Owner decision 2026-12-21: Opus High runs that step in place of Fable. The `fable` names of the step (policy key,
+# Decision 2026-12-21: Opus High runs that step in place of Fable. The `fable` names of the step (policy key,
 # role, flags, telemetry event) stay as its wire names, so older runs and their reports still close.
 BLIND_REVIEW_BINDING = ("claude/opus", "high")
 FRONTIER_FROM_RISK = 3
 FABLE_FROM_RISK = 4
 CODEX_MODE_REQUIRED_FROM_RISK = 4  # an R3 run from before 2026-12-13 recorded no Codex mode: it freezes balanced
 MODES_FROM_RISK = min(FRONTIER_FROM_RISK, FABLE_FROM_RISK)  # the first tier either review mode can change
-# Owner decision 2026-12-06 (v3), pinned like the budget table so a policy edit cannot quietly change who
+# Decision 2026-12-06 (v3), pinned like the budget table so a policy edit cannot quietly change who
 # rechecks what: the tier's own reviewer (the blind second reviewer where the balanced Claude mode adds it), one call on the whole
 # delta. There is no second key; the lean Codex mode swaps the Frontier for Strong at run time.
 RECHECK_PINNED = {

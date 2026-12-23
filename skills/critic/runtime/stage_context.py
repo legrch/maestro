@@ -9,7 +9,7 @@ import json
 
 STAGE_CONTEXT_VERSION = 2
 MAX_STAGE_CONTEXT_BYTES = 32768
-# Equals limits.NATIVE_RECORD_BYTES (a memory guard, not a review limit; owner decision 2026-12-05).
+# Equals limits.NATIVE_RECORD_BYTES (a memory guard, not a review limit; decision 2026-12-05).
 # Standalone on purpose: this module loads without its package, so it cannot import limits.
 MAX_NATIVE_PROMPT_BYTES = 16 * 1024 * 1024
 # Without the control response protocol the native driver reads one complete JSON response with a

@@ -1,8 +1,8 @@
 """One-round closure: the host decides every finding once, and merge-readiness is derived, never asserted.
 
-Owner decision 2026-12-08 (references/finding-closure.md). A change gets one review. The reviewer gave the fix, so
+Decision 2026-12-08 (references/finding-closure.md). A change gets one review. The reviewer gave the fix, so
 the author applies it with a test and the finding is closed. Only a P0 fix goes back to the reviewer, once, as a
-delta check; nothing else does and there is no second round. Owner decision 2026-12-09: a reviewer is a consultant,
+delta check; nothing else does and there is no second round. Decision 2026-12-09: a reviewer is a consultant,
 not a gate. There is no `rethink` hold, and the delta check is advice: a check that returned a review is done, and a
 P0 it did not confirm stays open until the host fixes it again per its advice, with no further check. This module is
 pure: it validates one decision and derives the closure state from a record. It calls no provider and keeps no state.

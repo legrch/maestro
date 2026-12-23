@@ -264,8 +264,8 @@ def top_stage_accepts(attempts) -> bool:
                                   and not a.review.limitations for a in attempts)
 
 
-# Owner decision 2026-12-06 (v3): one reviewer and one wave per tier, run to completion. R1 is the specialist
-# (one call carrying every lens), R2 is Strong, R3 and R4 are the Frontier (owner decision 2026-12-13; medium at R3, high
+# Decision 2026-12-06 (v3): one reviewer and one wave per tier, run to completion. R1 is the specialist
+# (one call carrying every lens), R2 is Strong, R3 and R4 are the Frontier (decision 2026-12-13; medium at R3, high
 # at R4 through the host profile's `risk_effort`). The General role is no default lane.
 # Fable (a host subagent, required per the run's `fable_required`) joins R4 beside this wave in the balanced mode.
 # The Codex host-native review plans the same waves (`host.waves`).

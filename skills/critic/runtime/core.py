@@ -518,7 +518,7 @@ class Config:
                 "risk policy must describe 0 through 4")
         risks = {key: strings(row, empty=True) for key, row in value["risks"].items()}
         require(not risks["0"], "Risk 0 is the host-only baseline")
-        # Owner decision 2026-12-06 (v3): each tier has its own reviewer, so the lists no longer accumulate.
+        # Decision 2026-12-06 (v3): each tier has its own reviewer, so the lists no longer accumulate.
         for level in range(1, 5):
             require(len(set(risks[str(level)])) == len(risks[str(level)]) and bool(risks[str(level)]),
                     "every risk from 1 to 4 needs its own reviewers, each role once")
@@ -904,12 +904,12 @@ def build_plan(config: Config, task: Task, capabilities: Mapping[str, Capability
             phases.append(Phase(role, (), (), "no-eligible-agent-route"))
             continue
         route = candidates[0]
-        # A decision review runs at its role effort (owner, 2026-12-11); a code review follows the per-risk effort rule.
+        # A decision review runs at its role effort (decided 2026-12-11); a code review follows the per-risk effort rule.
         effort = (role_effort(config, route, role) if task.profile == "decision" else
                   route_effort(config, route, task.risk, role))
         if effort != route.effort:
             route = replace(route, effort=effort)
-        # One call per role: the specialist carries every lens of the task (owner decision 2026-12-06, v3).
+        # One call per role: the specialist carries every lens of the task (decision 2026-12-06, v3).
         groups = (task.lenses,)
         diversity = ("unknown-author" if previous_family is None else
                      "different-family" if route.family != previous_family else "same-family")
@@ -1073,18 +1073,18 @@ def agent_prompt(config: Config, task: Task, assignment: Assignment) -> str:
             + canonical(payload) + "\n\n" + RESPONSE_INSTRUCTIONS)
 
 
-# Owner decision 2026-12-07 (review protocol v1): the reviewer returns facts and advice, never a verdict. The wire
+# Decision 2026-12-07 (review protocol v1): the reviewer returns facts and advice, never a verdict. The wire
 # vocabulary is `coverage` and findings with `location` and `failure`; inside the host a
 # Review keeps its established names (`summary`, `evidence`, `rationale`) so no
 # consumer changes: coverage -> summary, location -> evidence, failure -> rationale. `to_wire` and `from_record`
 # are the two translations, and a review that crossed one of them loads back identical.
 REVIEW_FIELDS = frozenset({"coverage", "findings", "limitations"})
-# Owner decision 2026-12-09: a reviewer is a consultant, not a gate, so `approach` (ok | rethink) is retired. A reviewer
+# Decision 2026-12-09: a reviewer is a consultant, not a gate, so `approach` (ok | rethink) is retired. A reviewer
 # or a stored record that still sends it parses: the value is ignored and holds nothing.
 RETIRED_REVIEW_FIELDS = frozenset({"approach"})
 LIMITATION_FIELDS = frozenset({"gap", "blocks"})
 FINDING_FIELDS = frozenset({"id", "severity", "location", "title", "failure", "type", "scope", "fix"})
-# Owner decision 2026-12-08: `type` and `scope` replace the `introduced` flag. `scope` says where the defect sits
+# Decision 2026-12-08: `type` and `scope` replace the `introduced` flag. `scope` says where the defect sits
 # relative to the diff: in-diff (lines this change edits), adjacent (outside them, but the change causes or amplifies
 # the risk) or risk (found in review, neither caused nor amplified by it).
 FINDING_TYPES = ("Bug", "Security", "Design", "API", "Data", "Perf", "Reliability", "Tests", "Infra", "Style/Docs")
@@ -1093,7 +1093,7 @@ FINDING_SCOPES = ("in-diff", "adjacent", "risk")
 LEGACY_INTRODUCED_SCOPE = {"this-pr": "in-diff", "pre-existing": "risk"}
 REVIEW_VERDICTS = ("ACCEPT", "REWORK", "INSUFFICIENT_EVIDENCE")
 BLOCKING_FINDING_SEVERITIES = frozenset(("P0", "P1"))
-# Owner decision 2026-12-07: neither the number of findings nor the length of a `fix` is capped; only the
+# Decision 2026-12-07: neither the number of findings nor the length of a `fix` is capped; only the
 # whole-record bound (NATIVE_RECORD_BYTES) applies.
 _WIRE_TO_FINDING = {"location": "evidence", "failure": "rationale"}
 _FINDING_TO_WIRE = {value: key for key, value in _WIRE_TO_FINDING.items()}
@@ -1209,7 +1209,7 @@ class Review:
 
         def checked_text(value: Any, code: str) -> None:
             try:
-                # Owner decision 2026-12-05: a review field has no size limit of its own, only
+                # Decision 2026-12-05: a review field has no size limit of its own, only
                 # the memory guard that bounds every record.
                 text(value, "review field", NATIVE_RECORD_BYTES)
             except ContractError as exc:

@@ -1,4 +1,4 @@
-"""The size guards that remain after the owner decision of 2026-12-05: reviewers return
+"""The size guards that remain after the decision of 2026-12-05: reviewers return
 whatever they want, and nothing here limits what a review may say or what a reviewer may read.
 
 Every value below is a memory guard set far above any realistic size (a real R4 ladder is

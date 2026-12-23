@@ -1,4 +1,4 @@
-"""One review per change, enforced (owner decision 2026-12-08, repeated 2026-12-18).
+"""One review per change, enforced (decision 2026-12-08, repeated 2026-12-18).
 
 A full `critic.py run` that returned a review records the reviewed head in the repository's own Git common
 directory. A later full run whose head descends from (or equals) a recorded head on the same base is a repeat

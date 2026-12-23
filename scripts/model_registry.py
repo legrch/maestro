@@ -144,9 +144,9 @@ def _identity(row: Any) -> None:
     if "price" in row:
         validate_rate_card(row["price"])
     _require("latest" not in row["id"].split("-"), "mutable-latest-selector-forbidden")
-    # Data-use declaration (owner data policy 2026-11-17): a model whose terms
-    # use requests for training is flagged, and dispatch drops it for Vault
-    # workspaces. Known training endpoints cannot be declared unflagged.
+    # Data-use declaration (data policy 2026-11-17): a model whose terms
+    # use requests for training is flagged, and dispatch
+    # refuses it. Known training endpoints cannot be declared unflagged.
     if "training" in row:
         _require(row["training"] is True and row["runtime"] == "opencode", "invalid-training-flag")
     _require(not training_family(row["id"]) or row.get("training") is True,

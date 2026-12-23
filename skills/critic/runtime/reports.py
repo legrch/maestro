@@ -1,6 +1,6 @@
 """The original review reports as the one source of a closure's findings (`critic.py close`).
 
-Owner decision 2026-12-08 on the threat model: `close` protects against an honest agent's mistake, not against a host
+Decision 2026-12-08 on the threat model: `close` protects against an honest agent's mistake, not against a host
 that forges reports. So `close` does not take a finding list from the host. It reads the reports the reviewers
 produced, derives every finding id, severity and limitation from them, and checks that they describe
 the reviewed base and head. The host adds only its decisions, keyed by finding id. Nothing is signed or stored.

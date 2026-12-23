@@ -184,7 +184,7 @@ def resolve_queue(preset, registry, routes, role):
         execution_json = canonical(identity) if identity['runtime'] == 'opencode' and 'execution' in identity else None
         candidates.append(Candidate(entry.model, identity["provider"], route, execution_json))
     # A Go "-free" endpoint is zero-cost unlimited capacity and ranks with the
-    # free tier (owner decision 2026-11-17); paid Go, metered and native follow.
+    # free tier (decision 2026-11-17); paid Go, metered and native follow.
     ranks = [queue_rank(c.provider, c.route.billing, c.route.model)
              if c.route.runtime == 'opencode' else 3 for c in candidates]
     require(ranks == sorted(ranks), "queue must keep free before Go, metered and native reserve")

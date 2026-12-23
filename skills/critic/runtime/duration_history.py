@@ -1,6 +1,6 @@
 """Per-role review ceilings derived from observed durations.
 
-Owner decision 2026-12-05: a slow but healthy reviewer must not be cut off, while a normal
+Decision 2026-12-05: a slow but healthy reviewer must not be cut off, while a normal
 run stays fast. A static cap says nothing about how long a role really takes, so the
 effective timeout is the larger of that static value and a ceiling learned from the
 owner's own completed `attempt-finished` telemetry rows:

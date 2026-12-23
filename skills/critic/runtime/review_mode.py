@@ -24,7 +24,7 @@ renames it to `critic.mode`, at the same position). This module
 reads `critic.mode` and checks the key names of the `critic` tables; it never writes: the owner edits the file
 by hand.
 
-Threat model (owner decision, 2026-12-06): the owner's local account is trusted. The file guards
+Threat model (decision, 2026-12-06): the owner's local account is trusted. The file guards
 against a task or worktree layer choosing the mode, not against someone with write access to the
 account's files; symlinks, ownership and ACLs are deliberately not policed.
 

@@ -446,7 +446,7 @@ class ClaudeBudgetFence:
 
 
 def review_workspaces(task):
-    """Every target repository the data policy judges; any Vault target excludes.
+    """Every target repository the data policy judges.
 
     Repository identity is only inspected when the model is a training model.
     """

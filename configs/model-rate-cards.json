@@ -136,48 +136,6 @@
       },
       "unit": "usd-per-million"
     },
-    "opencode/beam-free": {
-      "in": 0,
-      "cached": 0,
-      "out": 0,
-      "unit": "usd-per-million"
-    },
-    "opencode/deepseek-v4.1-flash-free": {
-      "in": 0,
-      "cached": 0,
-      "out": 0,
-      "unit": "usd-per-million"
-    },
-    "opencode/flint-40b-free": {
-      "in": 0,
-      "cached": 0,
-      "out": 0,
-      "unit": "usd-per-million"
-    },
-    "opencode/glm-5.3-flash-free": {
-      "in": 0,
-      "cached": 0,
-      "out": 0,
-      "unit": "usd-per-million"
-    },
-    "opencode/iceman-free": {
-      "in": 0,
-      "cached": 0,
-      "out": 0,
-      "unit": "usd-per-million"
-    },
-    "opencode/inkling-2-small-free": {
-      "in": 0,
-      "cached": 0,
-      "out": 0,
-      "unit": "usd-per-million"
-    },
-    "opencode/nemotron-3.5-lightning-free": {
-      "in": 0,
-      "cached": 0,
-      "out": 0,
-      "unit": "usd-per-million"
-    },
     "opus": {
       "in": 4,
       "cached": 0.2,

@@ -1,6 +1,6 @@
 """In-memory no-activity lease for a streaming reviewer.
 
-Owner decision 2026-12-05: a reviewer is stopped for silence, not for being slow. Every
+Decision 2026-12-05: a reviewer is stopped for silence, not for being slow. Every
 output chunk the child writes renews the lease; the child is killed only when nothing has
 been written for the whole idle window, or when the per-role ceiling is reached first.
 Only codex JSON events on stdout count as activity; stderr and plain stdout text do not, so

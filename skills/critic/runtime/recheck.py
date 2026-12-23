@@ -1,6 +1,6 @@
 """`critic.py close`: what must still run on the merge head, and whether the closure is merge-ready. No provider calls.
 
-Owner decision 2026-12-08 (references/finding-closure.md#recheck-rules). A change gets one review round. After it,
+Decision 2026-12-08 (references/finding-closure.md#recheck-rules). A change gets one review round. After it,
 the only thing that goes back to a reviewer is the fix of a P0 finding: one delta check of only that fix, by the
 reviewer that found it. P1, P2 and P3 fixes and every other commit after the review need no recheck; the host
 closes them by the one-round table in closure.py. The exact-head and tree checks stay: the heads, the descent and the

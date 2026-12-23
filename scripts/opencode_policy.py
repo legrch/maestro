@@ -4,7 +4,7 @@ import re
 from datetime import date
 from pathlib import Path
 
-# Owner decision 2026-11-17: an Eco worker chain spreads over many Go models,
+# Decision 2026-11-17: an Eco worker chain spreads over many Go models,
 # each with its own allowance, so a queue, native reserve included, may hold
 # up to 20 entries.
 MAX_QUEUE_ENTRIES = 20
@@ -23,14 +23,11 @@ HISTORICAL_GO_MODELS = {
 GO_ALIASES = frozenset(HISTORICAL_GO_MODELS)
 
 
-# Owner-admitted Zen free families (bench 2026-11-17). Only free endpoints in
+# Admitted Zen free families (bench 2026-11-17). Only free endpoints in
 # the Zen namespace qualify; LongCat Zen and any "contributor" endpoint (the Go
 # Iceman Contributor) stay excluded. Concrete IDs live in the registry.
 ZEN_FREE_FAMILIES = ('beam', 'inkling', 'flint', 'nemotron', 'iceman')
-# Families whose terms use requests for training or model improvement. The
-# owner allows them for every repository except Vault (data policy
-# 2026-11-17). The registry must flag each of them (`"training": true`); it may
-# flag more identities, never fewer.
+# Families whose terms use requests for training or model improvement.
 TRAINING_FAMILIES = ('inkling', 'flint', 'nemotron', 'iceman')
 
 
@@ -46,174 +43,13 @@ def training_family(model_id):
     return _zen_family(model_id, TRAINING_FAMILIES)
 
 
-VAULT_TRAINING_EXCLUSION = 'vault-training-excluded'
-
-
-def vault_root():
-    """The owner's Vault, resolved through symlinks; HOME is read per call."""
-    return Path(os.path.realpath(Path.home() / 'vault'))
-
-
-class _Undetermined(Exception):
-    """Repository identity could not be established; callers fail closed."""
-
-
-GIT_SECONDS = 10
-
-
-def _git(directory, *args, quiet_missing=False):
-    """One bounded read-only Git query; None means "not a Git repository".
-
-    With quiet_missing, a silent exit 1 (`rev-parse --verify -q` of an absent
-    name) returns an empty answer instead of an undetermined identity.
-    """
-    import subprocess
-    env = {key: value for key, value in os.environ.items() if not key.startswith('GIT_')}
-    env['GIT_OPTIONAL_LOCKS'] = '0'
-    try:
-        done = subprocess.run(['git', '-C', os.fspath(directory), *args], env=env, stdin=subprocess.DEVNULL,
-                              capture_output=True, timeout=GIT_SECONDS)
-    except (OSError, subprocess.SubprocessError, ValueError):
-        raise _Undetermined() from None
-    if done.returncode != 0:
-        if quiet_missing and done.returncode == 1 and not done.stderr.strip() and not done.stdout.strip():
-            return ''
-        if b'not a git repository' in done.stderr.lower():
-            return None
-        raise _Undetermined()
-    try:
-        return done.stdout.decode('utf-8', 'strict')
-    except UnicodeError:
-        raise _Undetermined() from None
-
-
-def _same_file(left, right):
-    try:
-        return os.path.samefile(left, right)
-    except (OSError, ValueError):
-        return False
-
-
-def _within(path, root):
-    """Filesystem identity along the ancestors, plus a case-folded comparison.
-
-    samefile compares device and inode, so a differently cased spelling on a
-    case-insensitive volume still matches. The case-folded form only widens
-    the match (fail closed on a case-sensitive volume).
-    """
-    if any(_same_file(candidate, root) for candidate in (path, *path.parents)):
-        return True
-    folded, base = str(path).casefold(), str(root).casefold()
-    return folded == base or folded.startswith(base.rstrip(os.sep) + os.sep)
-
-
-def _repository(directory):
-    """(common Git dir, root commits) of a checkout, or None outside Git.
-
-    Git reports a worktree whose `.git` file names a missing or broken gitdir
-    as "not a git repository"; any `.git` entry at or above the directory
-    makes that answer undetermined instead of "plain directory".
-    """
-    raw = _git(directory, 'rev-parse', '--path-format=absolute', '--git-common-dir', '--is-shallow-repository')
-    if raw is None:
-        base = Path(directory)
-        if any(os.path.lexists(candidate / '.git') for candidate in (base, *base.parents)):
-            raise _Undetermined()
-        return None
-    lines = raw.splitlines()
-    if len(lines) != 2 or lines[1] not in ('true', 'false'):
-        raise _Undetermined()
-    if lines[1] == 'true':
-        raise _Undetermined()  # A shallow history hides its real root commits.
-    head = _git(directory, 'rev-parse', '--verify', '-q', 'HEAD^{commit}', quiet_missing=True)
-    roots = frozenset()
-    if head is not None and head.strip():
-        listed = _git(directory, 'rev-list', '--max-parents=0', 'HEAD')
-        if listed is None:
-            raise _Undetermined()
-        roots = frozenset(line for line in listed.split() if re.fullmatch(r'[0-9a-f]{40}([0-9a-f]{24})?', line))
-        if not roots:
-            raise _Undetermined()
-    return Path(lines[0]), roots
-
-
-VAULT_IDENTITY_UNDETERMINED = 'vault-identity-undetermined'
-
-
-def vault_status(path):
-    """'vault', 'undetermined' or None for one workspace.
-
-    Vault by location: the path resolves to ~/vault or below it, or ~/vault is
-    inside it (a home or ancestor directory). Both use filesystem identity, so
-    a case variant on a case-insensitive volume matches. Vault by repository:
-    the workspace's Git common directory is Vault's (a worktree elsewhere), or
-    its root commits include Vault's (a clone elsewhere). Anything that cannot
-    be determined (a shallow clone, a missing directory, a broken `.git`, a
-    Git failure) is 'undetermined', which excludes training models too.
-    """
-    try:
-        resolved = Path(os.path.realpath(os.fspath(path)))
-        root = vault_root()
-        lexical = Path(os.path.abspath(Path.home() / 'vault'))
-        if _within(resolved, root):
-            return 'vault'
-        # A directory holding an existing Vault (home, an ancestor) is Vault.
-        if os.path.lexists(lexical) and (_within(root, resolved) or _within(lexical, resolved)):
-            return 'vault'
-        if not root.is_dir():
-            return None  # No Vault on this machine: nothing to match.
-        vault = _repository(root)
-        if vault is None:
-            return None  # Vault is not a Git repository: location is its only identity.
-        if not resolved.is_dir():
-            raise _Undetermined()
-        target = _repository(resolved)
-        if target is None:
-            return None
-        return 'vault' if _same_file(target[0], vault[0]) or bool(target[1] & vault[1]) else None
-    except (_Undetermined, TypeError, ValueError, OSError):
-        return 'undetermined'
-
-
-def inside_vault(path):
-    """True when a workspace is Vault or its Vault identity is undetermined."""
-    return vault_status(path) is not None
-
-
-def _workspaces(workspace):
-    if isinstance(workspace, (list, tuple, set, frozenset)):
-        return tuple(workspace)
-    return (workspace,)
-
-
 def training_models(models=None):
-    """Registry-flagged concrete training IDs; training families count regardless."""
-    ids = set()
-    for identity in (models or {}).values():
-        if type(identity) is dict and identity.get('training') is True and type(identity.get('id')) is str:
-            ids.add(identity['id'].lower())
-    return frozenset(ids)
+    return frozenset()
 
 
 def training_excluded(model_id, workspace, training=None):
-    """Reason to drop a training model for this workspace, or None.
-
-    Applies to worker and review dispatch alike; only Vault workspaces exclude.
-    `workspace` is one path or a sequence (every review target counts). An
-    unknown or empty workspace excludes, so a caller that cannot name its
-    workspace never sends Vault content to a training endpoint. Repository
-    identity is only inspected for a training model.
-    """
-    if not isinstance(model_id, str) or not (training_family(model_id) or model_id.lower() in (training or ())):
-        return None
-    paths = _workspaces(workspace)
-    if not paths:
-        return VAULT_IDENTITY_UNDETERMINED
-    states = {None if path is None else vault_status(path) for path in paths} | (
-        {'undetermined'} if any(path is None for path in paths) else set())
-    if 'vault' in states:
-        return VAULT_TRAINING_EXCLUSION
-    return VAULT_IDENTITY_UNDETERMINED if 'undetermined' in states else None
+    """OpenCode routes are not part of this plugin, so every one of them is refused."""
+    return 'opencode-not-included'
 
 
 def model_allowed(model_id):

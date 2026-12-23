@@ -21,7 +21,7 @@ from .host_review import RECHECK_SOURCE_RULES, parse_recheck
 from .runtime import (CHEAP_ROLES, FRONTIER_ACCEPT_CLOSES, IDENTITY_FAILURE, FULL_LADDER_REWORK, repeatable_invalid, P2_FOR_HOST, RECHECK_UNCLEAR,
                       REPEAT_MALFORMED, REPEAT_WAVE, WAVE_2_AFTER_FIX, Reply, repeat_wave_condition)
 
-# Memory guards only (owner decision 2026-12-05: no review-size limits); the prompt goes on stdin.
+# Memory guards only (decision 2026-12-05: no review-size limits); the prompt goes on stdin.
 MAX_INPUT_BYTES = 32 * 1024 * 1024
 NOT_CORRECTABLE = 'run-did-not-finish-with-a-correctable-finding'
 MAX_CONTEXT_BYTES = 16 * 1024 * 1024  # A real R4 ladder is six reviews, 33-53 KiB in total.
@@ -408,7 +408,7 @@ def run(config: Config, task: Task, value: dict, native_runtime: str, adapter, *
               'requested_model': assignment.route.model, 'requested_effort': assignment.route.effort,
               'actual_model': None, 'review': None, 'assessment': None, 'repeat_wave_condition': None,
               'origin_limitations': list(value['context']['origin']['review']['limitations'])}
-    # One round: the delta check of a P0 fix is the only one, and it is advice (owner decision 2026-12-09). An answer
+    # One round: the delta check of a P0 fix is the only one, and it is advice (decision 2026-12-09). An answer
     # that returned a review is done, whatever its diagnostics say; one that returned none stays `blocked`, and no
     # weaker model takes its place. A challenge or an amendment keeps `repeat-wave`.
     fix = value['operation'] == 'fix'

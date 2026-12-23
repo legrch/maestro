@@ -134,7 +134,7 @@ class HostPolicy:
             require(set(modes) <= selected, "execution override has no candidate")
             require(all(v in ("host-native", "native-cli") for v in modes.values()), "unknown execution override")
         require(type(value["waves"]) is dict and set(value["waves"]) == set("01234"), "describe all risks")
-        # Owner decision 2026-12-06: the waves are the stateless runner's own (runtime.REVIEW_WAVES).
+        # Decision 2026-12-06: the waves are the stateless runner's own (runtime.REVIEW_WAVES).
         from .runtime import REVIEW_WAVES
         for risk, expected in REVIEW_WAVES.items():
             waves = value["waves"][str(risk)]
@@ -157,7 +157,7 @@ class HostPolicy:
             SpecialistRouter.load(value["specialist_router"], allowed_lenses=known)
         recheck = keys(value["recheck"], {"max_changed_files", "max_rounds_per_finding", "require_independent_scope_check",
                                           "max_amendments", "risk_sensitive_patterns"})
-        # Owner decision 2026-12-05: no size limit on what a reviewer checks. null means
+        # Decision 2026-12-05: no size limit on what a reviewer checks. null means
         # unlimited; a number is still accepted for a deliberately narrowed local config.
         if recheck["max_changed_files"] is not None:
             positive(recheck["max_changed_files"], "recheck file bound", 100_000)
@@ -362,7 +362,7 @@ def plan_host(config: Config, policy: HostPolicy, task: Task, harness: str, *,
                 exclusions.extend(('critic:' + role + ':' + alias, 'model-disabled') for alias in disabled)
                 exclusions.extend(('critic:' + role + ':' + alias, why)
                                   for alias, why in tail_exclusions(config.settings, role))
-            # One call per role: the specialist carries every lens of the task (owner decision 2026-12-06, v3).
+            # One call per role: the specialist carries every lens of the task (decision 2026-12-06, v3).
             groups = (task.lenses,)
             for ordinal, group in enumerate(groups, 1):
                 setting = risk_effort(profile, task.risk, role, profile["role_effort"][role])

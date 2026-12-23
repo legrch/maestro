@@ -54,7 +54,7 @@ REASON = {"denied": "permission", "unavailable": "capability", "invalid-output":
           "timeout": "timeout", "cancelled": "cancelled", "failed": "other", "outcome-unknown": "other"}
 
 
-# No file-count limit (owner decision 2026-12-05). A path list that would not fit the native
+# No file-count limit (decision 2026-12-05). A path list that would not fit the native
 # prompt bound is replaced by its count and digest; the reviewer enumerates the exact set from
 # the before/after commits itself, so a large delta never turns into a hidden size limit.
 # The inline threshold is a context-economy choice, not a limit: a longer list still reaches the
@@ -1313,7 +1313,7 @@ class HostReview:
         require(type(finding_ids) is tuple and 0 < len(finding_ids)
                 and len(set(finding_ids)) == len(finding_ids)
                 and all(x in self._open_findings() for x in finding_ids), "invalid challenge findings")
-        # An agent never refutes a P0 or accepts its risk (owner decision 2026-12-08): it is fixed, or it is the
+        # An agent never refutes a P0 or accepts its risk (decision 2026-12-08): it is fixed, or it is the
         # owner's. This runs before any job, round counter or plan change.
         require(all(self.findings()[x]["severity"] != "P0" for x in finding_ids),
                 "a P0 is never refuted by an agent: fix it for its one delta check, or hand it to the owner")
@@ -1493,7 +1493,7 @@ class HostReview:
         Unlike start_fix there is no prior finding to resolve. Preconditions:
         every planned source stage is covered on the current HEAD with nothing
         open; one Git target; the new HEAD descends from it with the exact
-        declared delta; no file-count limit (owner decision 2026-12-05). The tier's rechecker reviews the
+        declared delta; no file-count limit (decision 2026-12-05). The tier's rechecker reviews the
         complete delta (a risk-sensitive path adds no key: the host reclassifies the risk); coverage is carried only
         if every check says prior coverage still applies with no new risk surface; any other answer
         repeats the wave. New findings stay open as usual.

@@ -33,7 +33,7 @@ MAX_PROMPT_BYTES = 262144
 MAX_FILE_BYTES = 5_000_000
 GIT_SHOW_SECONDS = 10
 MAX_SOURCE_CACHE_BYTES = 16 * 1024 * 1024
-# Owner decision 2026-12-05: no limit on how many changed paths a review covers. Path
+# Decision 2026-12-05: no limit on how many changed paths a review covers. Path
 # listings share their own batch-wide 16 MiB memory guard (was 64 KiB per target) and are
 # not charged to the citation budget, so a huge delta never leaves the verifier without
 # room to read cited source and many targets cannot multiply the retained path memory.
@@ -574,7 +574,7 @@ def effective_queue(config, queue, role: str, role_timeouts=None):
 
 def opted_in(flag: bool = False, policy: dict | None = None) -> bool:
     """The finding verifier is off unless the invocation asks for it (`--verify-findings`) or the policy's
-    `verifier.default` says `on` (owner decision 2026-12-06, v3). `--no-verify-findings` still wins over both."""
+    `verifier.default` says `on` (decision 2026-12-06, v3). `--no-verify-findings` still wins over both."""
     if flag:
         return True
     from .risk_policy import load as load_risk_policy

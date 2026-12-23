@@ -19,9 +19,9 @@ OPENCODE_ALIASES = {
     "glm-flash-paid": ("glm", "metered"),
     "deepseek-flash-paid": ("deepseek", "metered"),
     "minimax-free": ("minimax", "free"),
-    # Owner-admitted Zen free endpoints (bench 2026-11-17). opencode_policy
+    # Admitted Zen free endpoints (bench 2026-11-17). opencode_policy
     # admits only free Zen endpoints of these families; the four training
-    # families carry the registry training flag and are dropped for Vault.
+    # families carry the registry training flag and are refused here.
     "beam-free": ("beam", "free"),
     "inkling-free": ("inkling", "free"),
     "flint-free": ("flint", "free"),

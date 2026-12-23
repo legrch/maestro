@@ -144,70 +144,6 @@
       "priority": 20,
       "timeout_seconds": 2400,
       "billing": "subscription"
-    },
-    {
-      "id": "webchat/chatgpt",
-      "runtime": "webchat",
-      "transport": "agent",
-      "family": "openai",
-      "quota_pool": "chatgpt",
-      "model": null,
-      "effort": null,
-      "tags": [
-        "strong"
-      ],
-      "enabled": false,
-      "priority": 15,
-      "timeout_seconds": 600,
-      "billing": "subscription"
-    },
-    {
-      "id": "webchat/gpt-pro",
-      "runtime": "webchat",
-      "transport": "agent",
-      "family": "openai",
-      "quota_pool": "chatgpt",
-      "model": null,
-      "effort": "pro",
-      "tags": [
-        "frontier"
-      ],
-      "enabled": false,
-      "priority": 25,
-      "timeout_seconds": 1200,
-      "billing": "subscription"
-    },
-    {
-      "id": "gemini/flash",
-      "runtime": "gemini",
-      "transport": "packet",
-      "family": "google",
-      "quota_pool": "gemini",
-      "model": "gemini-3.1-flash-lite",
-      "effort": null,
-      "tags": [
-        "external"
-      ],
-      "enabled": false,
-      "priority": 10,
-      "timeout_seconds": 180,
-      "billing": "free"
-    },
-    {
-      "id": "cursor/composer",
-      "runtime": "cursor",
-      "transport": "packet",
-      "family": "cursor",
-      "quota_pool": "cursor",
-      "model": "composer-2.5",
-      "effort": null,
-      "tags": [
-        "external"
-      ],
-      "enabled": false,
-      "priority": 20,
-      "timeout_seconds": 180,
-      "billing": "free"
     }
   ],
   "roles": {
@@ -277,7 +213,7 @@
     "reliability": "Trace timeouts, resource lifetime, partial failure, recovery and observability."
   },
   "external": {
-    "enabled": true,
+    "enabled": false,
     "role": "external",
     "parallel_with": "strong",
     "default_min_risk": 3,

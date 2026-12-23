@@ -74,7 +74,7 @@ class CommandResult:
             or (self.status == 'failed' and self.exit_code != 0))
 
 
-# Owner decision 2026-12-05: a reviewer may read as much as it wants. The per-call ceiling is a memory
+# Decision 2026-12-05: a reviewer may read as much as it wants. The per-call ceiling is a memory
 # guard far above any realistic stdout/stderr size, not a limit on what a child may print. A codex
 # `exec --json` reviewer prints every tool-command output as a stdout event. The Critic runtime
 # repeats this number as limits.PROCESS_OUTPUT_BYTES and a test keeps the two equal.

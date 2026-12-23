@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 - 2026-12-23
+
+- Smaller plugin: settings and most code for tools it does not support (OpenCode, browser chats, Gemini, Cursor) are
+  gone. Reviewer choice is unchanged.
+
 ## 0.2.0 - 2026-12-23
 
 - One plugin, `maestro`, now has both skills. If you installed the separate `critic` plugin, uninstall it.

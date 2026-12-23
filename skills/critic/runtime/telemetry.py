@@ -50,12 +50,12 @@ NUMBERS = frozenset({"wave", "risk", "duration_ms", "input_tokens", "output_toke
                      "feature_pr_count", "integration_target_count", "provider_calls", "generation_dispatches", "adapter_calls",
                      "findings_selected", "findings_total", "findings_sent",
                      "waves", "rechecks", "repeat_waves", "findings_fixed", "findings_rejected"})
-# The review cadence (owner decision 2026-12-06, v3): which modes a run froze, what it planned and skipped, and
+# The review cadence (decision 2026-12-06, v3): which modes a run froze, what it planned and skipped, and
 # what a recheck or a Fable step did. Closed value sets, so a typo never reaches the journal.
 CADENCE_ENUMS = {"claude_mode": ("lean", "balanced"), "codex_mode": ("lean", "balanced"),
                  "profile": ("code", "ready", "gitlab-mr", "document", "decision"),
                  "fable_kind": ("blind", "delta", "decision"),
-                 # The reviewer's own judgment of the chosen design (owner decision 2026-12-07); None without a review.
+                 # The reviewer's own judgment of the chosen design (decision 2026-12-07); None without a review.
                  "approach": (None, "ok", "rethink", "sound"),  # "sound" is the pre-rename value, still valid in old rows
                  "frontier_skipped": (None, "codex-lean"), "fable_skipped": (None, "claude-lean"),
                  "repeat_wave_condition": (None, "malformed-field", "limitation", "coverage-not-applicable",

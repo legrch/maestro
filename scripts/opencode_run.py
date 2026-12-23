@@ -25,7 +25,7 @@ class OpenCodeRun:
         self.clock = clock or time.monotonic
         self.policy = policy
         # Registry-flagged training IDs (training families always count);
-        # dropped for Vault workspaces before dispatch.
+        # refused before dispatch.
         self.training = frozenset(training or ())
         self.cancelled = cancelled or (lambda: False)
         self.scope = os.environ.get("SPINE_OPENCODE_RUN")
