@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1 - 2026-12-24
+
+- README: how to choose your own review models in a personal settings file that updates do not touch.
+
 ## 0.3.0 - 2026-12-23
 
 - Smaller plugin: settings and most code for tools it does not support (OpenCode, browser chats, Gemini, Cursor) are
